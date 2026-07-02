@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آیا حسین مرد عنکبوتی است؟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 3.5rem;
+            padding: 3rem 2.5rem;
+            max-width: 750px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #f0f4ff;
+            font-weight: 600;
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .spider-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 0.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .subhead {
+            color: #b8cee8;
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px dashed #3d5a7a;
+            padding-bottom: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            min-height: 140px;
+            position: relative;
+        }
+
+        .btn {
+            border: none;
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            padding: 1rem 2.8rem;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #141e2b, 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: all 0.08s ease;
+            letter-spacing: 1px;
+            min-width: 140px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transform: translateY(0);
+            position: relative;
+        }
+
+        .btn-yes {
+            background: #c0392b;
+            box-shadow: 0 8px 0 #78281f, 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-yes:hover {
+            background: #e74c3c;
+            transform: scale(1.04);
+            box-shadow: 0 6px 0 #78281f, 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+            box-shadow: 0 3px 0 #78281f;
+        }
+
+        .btn-no {
+            background: #2c3e50;
+            box-shadow: 0 8px 0 #1a252f, 0 10px 25px rgba(0, 0, 0, 0.6);
+            transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .btn-no:hover {
+            background: #34495e;
+            transform: scale(1.02);
+        }
+
+        .btn-no.evade {
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translate(40px, -30px) scale(0.93);
+            box-shadow: 0 6px 0 #1a252f, 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .message-box {
+            margin-top: 2.5rem;
+            padding: 1.2rem 1.8rem;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 60px;
+            border-left: 5px solid #e74c3c;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            min-height: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8f0fe;
+            font-size: 1.4rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            word-break: break-word;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            line-height: 1.6;
+        }
+
+        .message-box strong {
+            color: #ff6b6b;
+            font-weight: 700;
+            margin: 0 6px;
+        }
+
+        .message-box .spider-man {
+            display: inline-block;
+            font-size: 2rem;
+            margin-left: 10px;
+            animation: swing 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes swing {
+            0% { transform: rotate(-8deg) scale(1); }
+            100% { transform: rotate(8deg) scale(1.1); }
+        }
+
+        .footer-note {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #6a8aaa;
+            opacity: 0.7;
+            border-top: 1px solid #2a4060;
+            padding-top: 1.5rem;
+        }
+
+        /* انیمیشن مرد عنکبوتی که هنگام بله زدن ظاهر می‌شود */
+        .spider-animation-container {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            min-height: 70px;
+            transition: all 0.5s ease;
+        }
+
+        .spider-character {
+            font-size: 3.8rem;
+            display: inline-block;
+            animation: spiderWeb 2s infinite alternate ease-in-out;
+            filter: drop-shadow(0 0 15px rgba(231, 76, 60, 0.4));
+            opacity: 0;
+            transform: scale(0.3);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .spider-character.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes spiderWeb {
+            0% { transform: translateY(-5px) rotate(-5deg); }
+            100% { transform: translateY(10px) rotate(5deg); }
+        }
+
+        .spider-text {
+            font-size: 1.6rem;
+            color: #ffd700;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.7s ease 0.2s;
+        }
+
+        .spider-text.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .web-line {
+            display: inline-block;
+            font-size: 2rem;
+            opacity: 0;
+            transition: all 0.8s ease 0.4s;
+        }
+
+        .web-line.show {
+            opacity: 1;
+            animation: webShine 1s infinite alternate;
+        }
+
+        @keyframes webShine {
+            0% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+            100% { text-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 50px rgba(231, 76, 60, 0.3); }
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 2rem 1.2rem; border-radius: 2.5rem; }
+            h1 { font-size: 1.8rem; }
+            .btn { font-size: 1.6rem; padding: 0.8rem 1.8rem; min-width: 110px; }
+            .button-container { gap: 1.8rem; }
+            .btn-no.evade { transform: translate(10px, -20px) scale(0.88); }
+            .message-box { font-size: 1.1rem; padding: 1rem 1.2rem; }
+            .spider-character { font-size: 2.8rem; }
+            .spider-text { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 420px) {
+            .button-container { gap: 1rem; flex-direction: row; }
+            .btn { font-size: 1.3rem; padding: 0.6rem 1rem; min-width: 80px; }
+            .btn-no.evade { transform: translate(5px, -15px) scale(0.8); }
+            .spider-character { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="spider-icon">🕷️</span>
+    <h1>آیا حسین مرد عنکبوتی است؟</h1>
+    <div class="subhead">🕸️ به نظر شما حسین همان مرد عنکبوتی است؟</div>
+
+    <div class="button-container" id="buttonContainer">
+        <button class="btn btn-yes" id="yesBtn">بله</button>
+        <button class="btn btn-no" id="noBtn">خیر</button>
+    </div>
+
+    <div class="message-box" id="messageBox">
+        <span style="opacity:0.5;">🕷️ روی یکی از دکمه‌ها کلیک کن</span>
+    </div>
+
+    <!-- جایی که انیمیشن مرد عنکبوتی بعد از بله زدن نمایش داده می‌شود -->
+    <div class="spider-animation-container" id="spiderContainer">
+        <span class="spider-character" id="spiderChar">🕷️</span>
+        <span class="web-line" id="webLine">🕸️</span>
+        <span class="spider-text" id="spiderText">🦸‍♂️ حسین · مرد عنکبوتی</span>
+    </div>
+
+    <div class="footer-note">💡 دکمه خیر فرار می‌کند! حسین واقعاً مرد عنکبوتی است 🕸️</div>
+</div>
+
+<script>
+    (function() {
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const messageBox = document.getElementById('messageBox');
+        const container = document.getElementById('buttonContainer');
+
+        // عناصر انیمیشن مرد عنکبوتی
+        const spiderChar = document.getElementById('spiderChar');
+        const spiderText = document.getElementById('spiderText');
+        const webLine = document.getElementById('webLine');
+
+        // تابع نمایش مرد عنکبوتی (با انیمیشن)
+        function showSpiderMan() {
+            spiderChar.classList.add('show');
+            spiderText.classList.add('show');
+            webLine.classList.add('show');
+
+            // تغییر ایموجی به مرد عنکبوتی + وب
+            spiderChar.textContent = '🕷️🦸‍♂️';
+            // اضافه کردن افکت نوسانی بیشتر
+            spiderChar.style.animation = 'spiderWeb 1.2s infinite alternate ease-in-out, pulse 1.8s infinite';
+        }
+
+        // تابع مخفی کردن مرد عنکبوتی (در صورت نیاز)
+        function hideSpiderMan() {
+            spiderChar.classList.remove('show');
+            spiderText.classList.remove('show');
+            webLine.classList.remove('show');
+            spiderChar.textContent = '🕷️';
+            spiderChar.style.animation = 'spiderWeb 2s infinite alternate ease-in-out';
+        }
+
+        // تابع کمکی برای جابه‌جایی تصادفی دکمه خیر
+        function moveNoButton() {
+            if (!noBtn || noBtn.style.display === 'none') return;
+
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const padding = 15;
+            const maxX = containerRect.width - btnRect.width - padding;
+            const maxY = containerRect.height - btnRect.height - padding;
+
+            if (maxX <= 0 || maxY <= 0) {
+                noBtn.style.transform = `translate(${Math.random() * 30 - 15}px, ${Math.random() * 30 - 15}px)`;
+                noBtn.classList.add('evade');
+                return;
+            }
+
+            const randomX = Math.floor(Math.random() * (maxX + 1));
+            const randomY = Math.floor(Math.random() * (maxY + 1));
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            noBtn.classList.add('evade');
+        }
+
+        // ========== رویدادهای دکمه بله ==========
+        yesBtn.addEventListener('click', function(e) {
+            // پیام جدید: بله حسین مرد عنکبوتی هست
+            messageBox.innerHTML = `
+                <strong>✅ بله!</strong> 
+                <span style="color: #ff6b6b; font-weight: 600;">حسین مرد عنکبوتی هست</span> 
+                <span style="font-size: 1.8rem; margin-right: 8px;">🕷️</span>
+                <span style="display:inline-block; animation: swing 1s infinite alternate;">🦸‍♂️</span>
+            `;
+
+            // نمایش انیمیشن مرد عنکبوتی
+            showSpiderMan();
+
+            // افکت روی دکمه بله
+            yesBtn.style.transform = 'scale(0.92)';
+            setTimeout(() => {
+                yesBtn.style.transform = '';
+            }, 150);
+
+            // (اختیاری) دکمه خیر را هم می‌توان کمی جابه‌جا کرد برای تفریح
+            setTimeout(() => {
+                if (noBtn.style.display !== 'none') {
+                    moveNoButton();
+                }
+            }, 300);
+        });
+
+        // ========== رویدادهای دکمه خیر ==========
+        // هاور → فرار
+        noBtn.addEventListener('mouseenter', function(e) {
+            if (noBtn.style.display !== 'none') {
+                moveNoButton();
+            }
+        });
+
+        // کلیک روی خیر → پیام اشتباه + فرار
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            // پیام: اشتباه زدی حسین مرد عنکبوتیه
+            messageBox.innerHTML = `
+                <span style="color: #f39c12; font-weight: 600;">❌ اشتباه زدی!</span> 
+                <strong style="color: #ff6b6b; font-size: 1.5rem;">حسین مرد عنکبوتیه</strong> 
+                <span style="font-size: 2rem; display:inline-block; animation: pulse 0.8s infinite;">🕷️</span>
+            `;
+
+            // مخفی کردن انیمیشن (اگر قبلاً نمایش داده شده)
+            hideSpiderMan();
+
+            // حرکت فراری
+            moveNoButton();
+
+            // یک تکان اضافی روی دکمه خیر
+            noBtn.style.transition = 'all 0.1s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            setTimeout(() => {
+                noBtn.style.transition = 'all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            }, 200);
+        });
+
+        // ========== مقداردهی اولیه ==========
+        // در شروع، انیمیشن مخفی است
+        hideSpiderMan();
+
+        // یک حرکت اولیه برای دکمه خیر (نمایش فرار)
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                if (noBtn.style.display !== 'none') {
+                    noBtn.style.transform = 'translate(15px, -12px)';
+                    noBtn.classList.add('evade');
+                    setTimeout(() => {
+                        moveNoButton();
+                    }, 500);
+                }
+            }, 400);
+
+            // یک پیام خوش‌آمدگویی
+            messageBox.innerHTML = `🕸️ <span style="opacity:0.7;">به نظر شما حسین مرد عنکبوتی است؟</span>`;
+        });
+
+        // ========== تنظیم مجدد در صورت تغییر اندازه صفحه ==========
+        window.addEventListener('resize', function() {
+            if (noBtn.style.display !== 'none') {
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const tolerance = 30;
+
+                if (btnRect.right > containerRect.right + tolerance || 
+                    btnRect.left < containerRect.left - tolerance ||
+                    btnRect.bottom > containerRect.bottom + tolerance ||
+                    btnRect.top < containerRect.top - tolerance) {
+                    noBtn.style.transform = 'translate(0px, 0px)';
+                    noBtn.classList.remove('evade');
+                    setTimeout(() => {
+                        moveNoButton();
+                    }, 50);
+                }
+            }
+        });
+
+        console.log('🕷️ صفحه حسین مرد عنکبوتی آماده است!');
+    })();
+</script>
+
+</body>
+</html>
